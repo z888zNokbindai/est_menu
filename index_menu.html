@@ -31,11 +31,16 @@
       --on-surface: #171d15;
     }
 
-- { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
       min-height: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -54,7 +59,10 @@
     body::before {
       content: "";
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 0;
       opacity: 0.10;
@@ -67,13 +75,14 @@
     .page-main {
       position: relative;
       z-index: 10;
+      width: 100%;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2.5rem 1.25rem;
+      padding: 2.25rem 1.25rem;
     }
 
     /* Logo */
@@ -119,6 +128,7 @@
       margin: 0 0.75rem;
       color: var(--secondary);
       font-size: 9px;
+      line-height: 1;
     }
 
     /* Greeting */
@@ -131,7 +141,7 @@
       margin: 0 0 0.25rem;
       font-family: "Noto Sans Thai", sans-serif;
       font-size: 20px;
-      line-height: 2rem;
+      line-height: 1.5;
       font-weight: 500;
       color: var(--primary);
     }
@@ -139,6 +149,7 @@
     .greeting p {
       margin: 0;
       font-size: 14px;
+      line-height: 1.4;
       color: var(--secondary);
       letter-spacing: 0.025em;
     }
@@ -147,14 +158,11 @@
     .menu-section {
       width: 100%;
       max-width: 36rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.875rem;
     }
 
     .menu-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.875rem;
       width: 100%;
     }
@@ -164,22 +172,23 @@
       position: relative;
       overflow: hidden;
       width: 100%;
+      min-width: 0;
+      min-height: 148px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 0.25rem;
       padding: 1.5rem 1.25rem;
       border-radius: 1rem;
       border: 1px solid rgba(128, 107, 59, 0.25);
-      background: rgba(246, 250, 239, 0.9);
+      background: rgba(246, 250, 239, 0.92);
       backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
       text-align: center;
       text-decoration: none;
+      overflow-wrap: break-word;
       transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-    }
-
-    .menu-grid > .menu-card {
-      min-height: 136px;
     }
 
     .menu-card::before {
@@ -192,10 +201,12 @@
       background: linear-gradient(90deg, transparent, rgba(185, 155, 96, 0.55), transparent);
     }
 
-    .menu-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(66, 82, 23, 0.42);
-      box-shadow: 0 12px 28px rgba(66, 82, 23, 0.08);
+    @media (hover: hover) {
+      .menu-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(66, 82, 23, 0.42);
+        box-shadow: 0 12px 28px rgba(66, 82, 23, 0.08);
+      }
     }
 
     .menu-card:active {
@@ -211,53 +222,28 @@
     .card-icon {
       width: 22px;
       height: 22px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.25rem;
       color: var(--secondary);
       opacity: 0.85;
       flex-shrink: 0;
     }
 
-    /* Happy Hour Banner */
-    .menu-sawadika {
-      padding: 1.5rem;
-      border: 1.5px solid rgba(185, 155, 96, 0.85);
-      background: linear-gradient(125deg, #f3f8ea 0%, #e7eed8 55%, #f8f2de 100%);
-      box-shadow: 0 10px 26px rgba(66, 82, 23, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .menu-sawadika:hover {
-      border-color: var(--gold);
-      background: linear-gradient(125deg, #ebf3df 0%, #dfe8ca 55%, #f5ecd0 100%);
-      box-shadow: 0 14px 30px rgba(66, 82, 23, 0.16);
-    }
-
-    .badge-happy {
-      margin-bottom: 0.5rem;
-      padding: 0.125rem 0.75rem;
-      border-radius: 9999px;
-      background: var(--primary);
-      color: #fffdf4;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
     /* Featured A La Carte */
     .menu-featured {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(239, 246, 232, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(239, 246, 232, 0.94) 100%);
       border-color: rgba(185, 155, 96, 0.65);
     }
 
     .badge-recommended {
-      margin-bottom: 0.5rem;
-      padding: 0.125rem 0.625rem;
+      margin-bottom: 0.25rem;
+      padding: 0.15rem 0.65rem;
       border-radius: 9999px;
       border: 1px solid rgba(185, 155, 96, 0.5);
-      background: rgba(185, 155, 96, 0.1);
+      background: rgba(185, 155, 96, 0.12);
       color: var(--secondary);
       font-size: 10px;
-      font-weight: 500;
+      line-height: 1.4;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
@@ -266,32 +252,23 @@
     .title-th {
       font-family: "Noto Sans Thai", sans-serif;
       font-size: 18px;
-      line-height: 1.75rem;
+      line-height: 1.45;
       font-weight: 500;
       color: var(--primary);
-      margin-bottom: 0.25rem;
     }
 
     .title-en {
       font-family: "Libre Caslon Text", serif;
-      font-size: 16px;
-      line-height: 1.5rem;
+      font-size: 15.5px;
+      line-height: 1.4;
       color: var(--secondary);
-    }
-
-    .title-hero {
-      font-family: "Libre Caslon Text", serif;
-      font-size: 22px;
-      line-height: 1.75rem;
-      color: var(--primary);
     }
 
     .title-featured {
       font-family: "Libre Caslon Text", serif;
       font-size: 21px;
-      line-height: 1.75rem;
+      line-height: 1.35;
       color: var(--primary);
-      margin-bottom: 0.125rem;
     }
 
     /* Footer */
@@ -311,15 +288,19 @@
     @media (min-width: 640px) {
       .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .menu-card {
+        min-height: 160px;
       }
       .greeting h1 { font-size: 22px; }
       .greeting p { font-size: 15px; }
-      .title-hero { font-size: 24px; }
     }
 
     @media (max-width: 480px) {
       body::before { background-size: 500px auto; }
       .logo-img { max-width: 175px; }
+      .page-main { padding: 2rem 1rem; }
     }
   </style>
 </head>
@@ -427,8 +408,11 @@
   <script>
     // Back / Forward Cache
     window.addEventListener('pageshow', function (event) {
-      if (event.persisted || (typeof window.performance !== 'undefined' && window.performance.navigation.type === 2)) {
-        window.location.reload(true);
+      var navEntry = (typeof performance !== 'undefined' && performance.getEntriesByType)
+        ? performance.getEntriesByType('navigation')[0]
+        : null;
+      if (event.persisted || (navEntry && navEntry.type === 'back_forward')) {
+        window.location.reload();
       }
     });
 
