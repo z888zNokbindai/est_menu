@@ -290,6 +290,9 @@
         border-color: rgba(66, 82, 23, 0.32);
         background: rgba(239, 246, 232, 0.95);
       }
+      .menu-newyear:hover .featured-cta-btn {
+        background: var(--primary-dark);
+      }
     }
 
     .menu-card:active {
@@ -301,7 +304,7 @@
       outline-offset: 3px;
     }
 
-    /* Featured A La Carte Hero Card */
+    /* Featured Hero Card */
     .menu-featured {
       flex-direction: column;
       justify-content: center;
@@ -324,6 +327,17 @@
       pointer-events: none;
     }
 
+    /* Festive New Year Highlight */
+    .menu-newyear {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(185, 155, 96, 0.28), transparent 62%),
+        linear-gradient(180deg, rgba(255, 253, 245, 0.96) 0%, rgba(239, 246, 232, 0.98) 100%);
+      border: 1.5px solid rgba(185, 155, 96, 0.85);
+      box-shadow:
+        0 12px 30px rgba(66, 82, 23, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    }
+
     .badge-wrap {
       display: inline-flex;
       align-items: center;
@@ -341,11 +355,21 @@
       text-transform: uppercase;
     }
 
+    .badge-festive {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--surface);
+    }
+
     .badge-icon {
       width: 12px;
       height: 12px;
       color: var(--gold);
       flex-shrink: 0;
+    }
+
+    .badge-festive .badge-icon {
+      color: #e6cfa0;
     }
 
     .title-featured {
@@ -365,6 +389,12 @@
       color: var(--secondary);
     }
 
+    .menu-newyear .subtitle-featured {
+      font-family: "Noto Sans Thai", sans-serif;
+      font-style: normal;
+      font-size: 14.5px;
+    }
+
     .featured-cta {
       margin-top: 0.4rem;
       display: inline-flex;
@@ -375,6 +405,17 @@
       font-weight: 500;
       color: var(--primary-dark);
       opacity: 0.82;
+    }
+
+    .featured-cta-btn {
+      margin-top: 0.65rem;
+      padding: 0.45rem 1.2rem;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--surface);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(66, 82, 23, 0.18);
+      transition: background-color 200ms ease, transform 200ms ease;
     }
 
     /* Secondary Cards (Horizontal on mobile, Vertical on tablet/desktop) */
@@ -515,7 +556,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .menu-card, .card-arrow, .icon-medallion {
+      .menu-card, .card-arrow, .icon-medallion, .featured-cta-btn {
         transition: none;
       }
       .menu-card:hover {
@@ -579,6 +620,29 @@
       <!-- Menu Selection -->
       <section class="menu-section" aria-label="Menu Selection">
         <div class="menu-stack">
+
+          <!-- Featured: New Year Drink Menu -->
+          <a
+            href="https://drive.google.com/file/d/1J2fZcaUJzjiRYFPCSXxtaC5wIuAn-SUo/view?usp=drivesdk"
+            id="link-newyear-drink"
+            class="menu-card menu-featured menu-newyear"
+          >
+            <span class="badge-wrap badge-festive">
+              <svg class="badge-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 1l1.7 4.3L14 7l-4.3 1.7L8 13l-1.7-4.3L2 7l4.3-1.7L8 1z"/>
+              </svg>
+              Festive Special
+            </span>
+            <span class="title-featured">New Year Drink Menu</span>
+            <span class="subtitle-featured">เมนูเครื่องดื่มพิเศษช่วงปีใหม่</span>
+            <span class="featured-cta featured-cta-btn">
+              เปิดดูเมนู
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m13 6 6 6-6 6"/>
+              </svg>
+            </span>
+          </a>
 
           <!-- Featured: A La Carte (Hidden)
           <a
@@ -741,6 +805,7 @@
     try {
       var timestamp = new Date().getTime();
       var links = {
+        'link-newyear-drink': 'https://drive.google.com/file/d/1J2fZcaUJzjiRYFPCSXxtaC5wIuAn-SUo/view?usp=drivesdk',
         'link-food': 'https://z888znokbindai.github.io/est_menu/food',
         // 'link-ingdao': 'https://z888znokbindai.github.io/est_menu/alc',
         'link-drink': 'https://z888znokbindai.github.io/est_menu/drink',
@@ -749,7 +814,11 @@
       };
       Object.keys(links).forEach(function (id) {
         var el = document.getElementById(id);
-        if (el) el.href = links[id] + '?t=' + timestamp;
+        if (el) {
+          var url = links[id];
+          var sep = url.indexOf('?') === -1 ? '?' : '&';
+          el.href = url + sep + 't=' + timestamp;
+        }
       });
     } catch (e) {
       console.error('Cache buster error:', e);
