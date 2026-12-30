@@ -11,24 +11,34 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
 
-  <!-- Fonts -->
+  <!-- Fonts (Google Fonts mapped to Estella Brand Standard hierarchy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Thai:wght@300;400;500&family=Noto+Serif+Thai:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   >
 
   <style>
+    /* Estella Khao Yai — Official Brand Standard Palette */
     :root {
-      --surface: #f6faef;
-      --surface-low: #eff6e8;
-      --surface-cream: #f4f3e8;
-      --primary: #425217;
-      --primary-dark: #33410f;
-      --secondary: #806b3b;
-      --gold: #b99b60;
-      --on-surface: #171d15;
+      --forest-canopy: #425217;
+      --forest-canopy-dark: #334011;
+      --sunset-wood: #823A16;
+      --sunset-wood-dark: #6b2f11;
+      --morning-sky: #9ABDD4;
+      --whispering-air: #E2DED2;
+      --morning-mist: #FFFFFF;
+      --forest-midnight: #000000;
+
+      /* Derived Neutral Tokens */
+      --ink-body: rgba(66, 82, 23, 0.82);
+      --line-subtle: rgba(66, 82, 23, 0.14);
+      --line-hover: rgba(66, 82, 23, 0.42);
+      --font-en-head: "Cormorant Garamond", Georgia, serif;
+      --font-en-body: "Plus Jakarta Sans", sans-serif;
+      --font-th-head: "Noto Serif Thai", "Noto Sans Thai", serif;
+      --font-th-body: "Noto Sans Thai", sans-serif;
     }
 
     *, *::before, *::after {
@@ -46,33 +56,30 @@
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      color: var(--on-surface);
-      font-family: "Be Vietnam Pro", "Noto Sans Thai", sans-serif;
+      background-color: var(--whispering-air);
+      color: var(--forest-canopy);
+      font-family: var(--font-en-body), var(--font-th-body), sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185, 155, 96, 0.16), transparent 60%),
-        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(66, 82, 23, 0.06), transparent 65%),
-        var(--surface-cream);
     }
 
-    /* Estella pattern */
+    /* Subtle Thai Woven Pattern on Whispering Air Ground */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.09;
+      opacity: 0.08;
       background-image: url("estella-pattern.webp");
       background-repeat: repeat;
-      background-size: 680px auto;
+      background-size: 640px auto;
       background-position: center top;
     }
 
     .page-main {
       position: relative;
-      z-index: 10;
+      z-index: 1;
       width: 100%;
       min-height: 100vh;
       min-height: 100dvh;
@@ -80,10 +87,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2.25rem 1.25rem;
+      padding: 2rem 1.25rem;
     }
 
-    /* Outer Editorial Frame */
+    /* Clean Morning Mist Editorial Sheet */
     .menu-sheet {
       position: relative;
       width: 100%;
@@ -91,104 +98,82 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2.25rem 1.5rem 2rem;
-      border-radius: 1.5rem;
-      border: 1px solid rgba(128, 107, 59, 0.2);
-      background: linear-gradient(180deg, rgba(246, 250, 239, 0.72) 0%, rgba(244, 243, 232, 0.84) 100%);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      box-shadow:
-        0 20px 50px rgba(66, 82, 23, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      padding: 3rem 1.75rem 2.25rem;
+      border-radius: 1.25rem;
+      border: 1px solid var(--line-subtle);
+      background: var(--morning-mist);
+      box-shadow: 0 18px 48px rgba(66, 82, 23, 0.07);
     }
 
-    /* Corner Botanical Ornaments */
-    .sheet-corner {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      color: var(--gold);
-      opacity: 0.55;
-      pointer-events: none;
-    }
-    .sheet-corner.tl { top: 12px; left: 12px; }
-    .sheet-corner.tr { top: 12px; right: 12px; transform: scaleX(-1); }
-    .sheet-corner.bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
-    .sheet-corner.br { bottom: 12px; right: 12px; transform: scale(-1); }
-
-    /* Logo */
+    /* Primary Logo (Clear Space >= 2X around visible mark) */
     .logo-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 1.25rem;
       width: 100%;
+      padding: 0.75rem 1.5rem 1.5rem;
     }
 
     .logo-img {
       display: block;
       width: 100%;
-      max-width: 195px;
+      max-width: 190px;
       height: auto;
       margin: 0 auto;
     }
 
-    /* Decorative Botanical Separator */
+    /* Thin Editorial Rule with Estella Star Emblem */
     .separator {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 240px;
-      gap: 0.65rem;
+      max-width: 220px;
+      gap: 0.75rem;
     }
 
-    .separator-top { margin-bottom: 1.25rem; }
-    .separator-bottom { margin-top: 2rem; margin-bottom: 1rem; }
+    .separator-top { margin-bottom: 1.35rem; }
+    .separator-bottom { margin-top: 2.25rem; margin-bottom: 1rem; }
 
     .separator-line {
       height: 1px;
-      flex-grow: 1;
-      background: linear-gradient(90deg, transparent, rgba(128, 107, 59, 0.45));
+      flex: 1;
+      background: rgba(66, 82, 23, 0.22);
     }
 
-    .separator-line.right {
-      background: linear-gradient(90deg, rgba(128, 107, 59, 0.45), transparent);
-    }
-
-    .separator-emblem {
-      width: 28px;
-      height: 14px;
-      color: var(--secondary);
+    .separator-star {
+      width: 12px;
+      height: 12px;
+      color: var(--forest-canopy);
+      opacity: 0.75;
       flex-shrink: 0;
-      opacity: 0.85;
     }
 
     /* Greeting */
     .greeting {
       text-align: center;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.85rem;
       max-width: 100%;
     }
 
     .greeting h1 {
-      margin: 0 0 0.25rem;
-      font-family: "Noto Sans Thai", sans-serif;
+      margin: 0 0 0.3rem;
+      font-family: var(--font-th-head);
       font-size: 20px;
-      line-height: 1.5;
+      line-height: 1.45;
       font-weight: 500;
-      color: var(--primary);
+      color: var(--forest-canopy);
     }
 
     .greeting p {
       margin: 0;
-      font-family: "Libre Caslon Text", serif;
-      font-style: italic;
-      font-size: 14.5px;
-      line-height: 1.4;
-      color: var(--secondary);
-      letter-spacing: 0.02em;
+      font-family: var(--font-en-body);
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--ink-body);
     }
 
     /* Menu Layout */
@@ -199,7 +184,7 @@
     .menu-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.875rem;
+      gap: 1rem;
       width: 100%;
     }
 
@@ -210,7 +195,7 @@
       width: 100%;
     }
 
-    /* Menu Group Header */
+    /* Group Header */
     .menu-group {
       display: flex;
       flex-direction: column;
@@ -223,12 +208,13 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      font-family: "Libre Caslon Text", serif;
-      font-size: 12px;
-      letter-spacing: 0.14em;
+      font-family: var(--font-en-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--secondary);
-      opacity: 0.9;
+      color: var(--forest-canopy);
+      opacity: 0.75;
     }
 
     .menu-group-label::before,
@@ -236,11 +222,7 @@
       content: "";
       height: 1px;
       flex: 1;
-      background: linear-gradient(90deg, transparent, rgba(128, 107, 59, 0.35));
-    }
-
-    .menu-group-label::after {
-      background: linear-gradient(90deg, rgba(128, 107, 59, 0.35), transparent);
+      background: rgba(154, 189, 212, 0.55);
     }
 
     /* Cards Base */
@@ -252,9 +234,9 @@
       display: flex;
       align-items: center;
       text-decoration: none;
-      border-radius: 1rem;
-      border: 1px solid rgba(128, 107, 59, 0.24);
-      background: rgba(246, 250, 239, 0.92);
+      border-radius: 0.875rem;
+      border: 1px solid var(--line-subtle);
+      background: rgba(226, 222, 210, 0.24);
       overflow-wrap: break-word;
       transition:
         transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -263,35 +245,29 @@
         box-shadow 200ms ease;
     }
 
-    .menu-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 12%;
-      right: 12%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(185, 155, 96, 0.55), transparent);
-      pointer-events: none;
-    }
-
     @media (hover: hover) {
       .menu-card:hover {
         transform: translateY(-2px);
-        border-color: rgba(66, 82, 23, 0.45);
-        background: rgba(255, 255, 255, 0.92);
-        box-shadow: 0 12px 26px rgba(66, 82, 23, 0.09);
+        border-color: var(--line-hover);
+        background: rgba(226, 222, 210, 0.42);
+        box-shadow: 0 10px 24px rgba(66, 82, 23, 0.08);
       }
       .menu-card:hover .card-arrow {
         transform: translateX(3px);
         opacity: 1;
-        color: var(--primary);
       }
-      .menu-card:hover .icon-medallion {
-        border-color: rgba(66, 82, 23, 0.32);
-        background: rgba(239, 246, 232, 0.95);
+      .menu-newyear:hover {
+        background: var(--sunset-wood-dark);
+        border-color: var(--sunset-wood-dark);
+        box-shadow: 0 14px 30px rgba(130, 58, 22, 0.26);
       }
       .menu-newyear:hover .featured-cta-btn {
-        background: var(--primary-dark);
+        background: var(--morning-mist);
+        color: var(--sunset-wood-dark);
+      }
+      .menu-poolside:hover {
+        background: rgba(154, 189, 212, 0.28);
+        border-color: var(--morning-sky);
       }
     }
 
@@ -300,131 +276,96 @@
     }
 
     .menu-card:focus-visible {
-      outline: 3px solid rgba(185, 155, 96, 0.55);
+      outline: 3px solid var(--morning-sky);
       outline-offset: 3px;
     }
 
-    /* Featured Hero Card */
-    .menu-featured {
+    /* Featured Hero Card — Solid Sunset Wood (#823A16) */
+    .menu-newyear {
       flex-direction: column;
       justify-content: center;
       text-align: center;
       gap: 0.3rem;
-      padding: 1.65rem 1.5rem 1.5rem;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(185, 155, 96, 0.16), transparent 68%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(239, 246, 232, 0.96) 100%);
-      border-color: rgba(185, 155, 96, 0.7);
-      box-shadow: 0 8px 24px rgba(128, 107, 59, 0.08);
+      padding: 2rem 1.5rem 1.75rem;
+      background: var(--sunset-wood);
+      border-color: var(--sunset-wood);
+      color: var(--morning-mist);
+      box-shadow: 0 12px 28px rgba(130, 58, 22, 0.2);
     }
 
-    .menu-featured::after {
+    /* Delicate Inner Hairline Frame */
+    .menu-newyear::after {
       content: "";
       position: absolute;
-      inset: 6px;
-      border-radius: 0.7rem;
-      border: 1px solid rgba(185, 155, 96, 0.28);
+      inset: 8px;
+      border-radius: 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       pointer-events: none;
     }
 
-    /* Festive New Year Highlight */
-    .menu-newyear {
-      background:
-        radial-gradient(circle at 50% -10%, rgba(185, 155, 96, 0.28), transparent 62%),
-        linear-gradient(180deg, rgba(255, 253, 245, 0.96) 0%, rgba(239, 246, 232, 0.98) 100%);
-      border: 1.5px solid rgba(185, 155, 96, 0.85);
-      box-shadow:
-        0 12px 30px rgba(66, 82, 23, 0.12),
-        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
-    }
-
-    .badge-wrap {
+    .badge-festive {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      margin-bottom: 0.25rem;
-      padding: 0.2rem 0.75rem;
+      margin-bottom: 0.3rem;
+      padding: 0.25rem 0.85rem;
       border-radius: 9999px;
-      border: 1px solid rgba(185, 155, 96, 0.5);
-      background: rgba(185, 155, 96, 0.12);
-      color: var(--secondary);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--morning-mist);
+      font-family: var(--font-en-body);
       font-size: 10.5px;
       line-height: 1.3;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      font-weight: 500;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
     }
 
-    .badge-festive {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--surface);
-    }
-
     .badge-icon {
-      width: 12px;
-      height: 12px;
-      color: var(--gold);
+      width: 11px;
+      height: 11px;
       flex-shrink: 0;
     }
 
-    .badge-festive .badge-icon {
-      color: #e6cfa0;
-    }
-
     .title-featured {
-      font-family: "Libre Caslon Text", serif;
-      font-size: 24px;
-      line-height: 1.25;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.01em;
+      font-family: var(--font-en-head);
+      font-size: 29px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--morning-mist);
     }
 
     .subtitle-featured {
-      font-family: "Libre Caslon Text", serif;
-      font-style: italic;
-      font-size: 15.5px;
-      line-height: 1.35;
-      color: var(--secondary);
-    }
-
-    .menu-newyear .subtitle-featured {
-      font-family: "Noto Sans Thai", sans-serif;
-      font-style: normal;
+      font-family: var(--font-th-body);
       font-size: 14.5px;
-    }
-
-    .featured-cta {
-      margin-top: 0.4rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-family: "Noto Sans Thai", sans-serif;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--primary-dark);
-      opacity: 0.82;
+      line-height: 1.45;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .featured-cta-btn {
-      margin-top: 0.65rem;
-      padding: 0.45rem 1.2rem;
+      margin-top: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1.35rem;
       border-radius: 9999px;
-      background: var(--primary);
-      color: var(--surface);
-      opacity: 1;
-      box-shadow: 0 4px 12px rgba(66, 82, 23, 0.18);
-      transition: background-color 200ms ease, transform 200ms ease;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--sunset-wood);
+      font-family: var(--font-th-body);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 200ms ease, color 200ms ease;
     }
 
-    /* Secondary Cards (Horizontal on mobile, Vertical on tablet/desktop) */
+    /* Secondary Cards (Horizontal mobile, 3-col tablet/desktop) */
     .menu-item {
       flex-direction: row;
       justify-content: flex-start;
       text-align: left;
-      gap: 0.9rem;
-      padding: 1rem 1.125rem;
+      gap: 0.95rem;
+      padding: 1rem 1.15rem;
       min-height: 82px;
     }
 
@@ -436,16 +377,14 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid rgba(128, 107, 59, 0.25);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(239, 246, 232, 0.9));
-      transition: border-color 200ms ease, background-color 200ms ease;
+      border: 1px solid rgba(66, 82, 23, 0.16);
+      background: var(--morning-mist);
     }
 
     .card-icon {
-      width: 21px;
-      height: 21px;
-      color: var(--primary);
-      opacity: 0.88;
+      width: 20px;
+      height: 20px;
+      color: var(--forest-canopy);
       flex-shrink: 0;
     }
 
@@ -458,27 +397,39 @@
     }
 
     .title-th {
-      font-family: "Noto Sans Thai", sans-serif;
-      font-size: 16.5px;
+      font-family: var(--font-th-head);
+      font-size: 16px;
       line-height: 1.4;
       font-weight: 500;
-      color: var(--primary);
+      color: var(--forest-canopy);
     }
 
     .title-en {
-      font-family: "Libre Caslon Text", serif;
-      font-size: 14px;
+      font-family: var(--font-en-body);
+      font-size: 12.5px;
       line-height: 1.35;
-      color: var(--secondary);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--ink-body);
     }
 
     .card-arrow {
       width: 16px;
       height: 16px;
-      color: var(--secondary);
-      opacity: 0.55;
+      color: var(--forest-canopy);
+      opacity: 0.5;
       flex-shrink: 0;
-      transition: transform 200ms ease, opacity 200ms ease, color 200ms ease;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+
+    /* Poolside Accent — Morning Sky (#9ABDD4) */
+    .menu-poolside {
+      background: rgba(154, 189, 212, 0.18);
+      border-color: rgba(154, 189, 212, 0.55);
+    }
+
+    .menu-poolside .icon-medallion {
+      border-color: rgba(154, 189, 212, 0.65);
     }
 
     /* Footer */
@@ -488,20 +439,17 @@
 
     .page-footer p {
       margin: 0;
-      font-family: "Libre Caslon Text", serif;
+      font-family: var(--font-en-head);
       font-style: italic;
-      font-size: 13.5px;
-      color: var(--secondary);
-      opacity: 0.9;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+      color: var(--ink-body);
     }
 
-    /* Tablet & Desktop (3-column secondary cards) */
+    /* Tablet & Desktop */
     @media (min-width: 640px) {
       .menu-sheet {
-        padding: 2.75rem 2.25rem 2.25rem;
-      }
-      .menu-stack {
-        gap: 1rem;
+        padding: 3.5rem 2.75rem 2.5rem;
       }
       .menu-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -511,9 +459,9 @@
         flex-direction: column;
         justify-content: center;
         text-align: center;
-        gap: 0.65rem;
-        padding: 1.5rem 1rem 1.35rem;
-        min-height: 164px;
+        gap: 0.7rem;
+        padding: 1.55rem 1rem 1.4rem;
+        min-height: 166px;
       }
       .menu-group .menu-item {
         flex-direction: row;
@@ -542,21 +490,23 @@
         display: none;
       }
       .title-featured {
-        font-size: 27px;
+        font-size: 33px;
       }
       .greeting h1 { font-size: 22px; }
-      .greeting p { font-size: 15px; }
+      .greeting p { font-size: 14px; }
     }
 
     @media (max-width: 480px) {
-      body::before { background-size: 500px auto; }
+      body::before { background-size: 480px auto; }
       .page-main { padding: 1.25rem 0.875rem; }
-      .menu-sheet { padding: 1.75rem 1rem 1.5rem; border-radius: 1.25rem; }
-      .logo-img { max-width: 165px; }
+      .menu-sheet { padding: 2.25rem 1.15rem 1.75rem; border-radius: 1rem; }
+      .logo-wrap { padding: 0.5rem 1rem 1.15rem; }
+      .logo-img { max-width: 160px; }
+      .title-featured { font-size: 26px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .menu-card, .card-arrow, .icon-medallion, .featured-cta-btn {
+      .menu-card, .card-arrow, .featured-cta-btn {
         transition: none;
       }
       .menu-card:hover {
@@ -571,102 +521,52 @@
   <main class="page-main">
     <div class="menu-sheet">
 
-      <!-- Corner Botanical Flourishes -->
-      <svg class="sheet-corner tl" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M2 18V8a6 6 0 0 1 6-6h10"/>
-        <path d="M6 14c0-4.5 3.5-8 8-8"/>
-        <circle cx="5.5" cy="5.5" r="1.2" fill="currentColor" stroke="none"/>
-      </svg>
-      <svg class="sheet-corner tr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M2 18V8a6 6 0 0 1 6-6h10"/>
-        <path d="M6 14c0-4.5 3.5-8 8-8"/>
-        <circle cx="5.5" cy="5.5" r="1.2" fill="currentColor" stroke="none"/>
-      </svg>
-      <svg class="sheet-corner bl" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M2 18V8a6 6 0 0 1 6-6h10"/>
-        <path d="M6 14c0-4.5 3.5-8 8-8"/>
-        <circle cx="5.5" cy="5.5" r="1.2" fill="currentColor" stroke="none"/>
-      </svg>
-      <svg class="sheet-corner br" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M2 18V8a6 6 0 0 1 6-6h10"/>
-        <path d="M6 14c0-4.5 3.5-8 8-8"/>
-        <circle cx="5.5" cy="5.5" r="1.2" fill="currentColor" stroke="none"/>
-      </svg>
-
       <!-- Logo -->
       <header class="logo-wrap">
         <img src="logo.png" alt="Estella Khao Yai" class="logo-img">
       </header>
 
-      <!-- Top Botanical Separator -->
+      <!-- Top Rule with Estella Star -->
       <div class="separator separator-top" aria-hidden="true">
         <div class="separator-line"></div>
-        <svg class="separator-emblem" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 14V3"/>
-          <path d="M18 8c-3.5 0-6-2.5-6-5 3 0 5.5 1.8 6 5Z"/>
-          <path d="M18 8c3.5 0 6-2.5 6-5-3 0-5.5 1.8-6 5Z"/>
-          <path d="M9 11c-2.5 0-4.5-1.5-5-3.5 2.2-.2 4.2 1.2 5 3.5Z"/>
-          <path d="M27 11c2.5 0 4.5-1.5 5-3.5-2.2-.2-4.2 1.2-5 3.5Z"/>
+        <svg class="separator-star" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1l2.4 7.2L22 12l-7.6 3.8L12 23l-2.4-7.2L2 12l7.6-3.8L12 1z"/>
         </svg>
-        <div class="separator-line right"></div>
+        <div class="separator-line"></div>
       </div>
 
       <!-- Greeting -->
       <div class="greeting">
         <h1>กรุณาเลือกเมนูที่ต้องการ</h1>
-        <p>Please select your preferred menu</p>
+        <p>Please select your preferred menu, at your pace</p>
       </div>
 
       <!-- Menu Selection -->
       <section class="menu-section" aria-label="Menu Selection">
         <div class="menu-stack">
 
-          <!-- Featured: New Year Drink Menu -->
+          <!-- Featured: New Year Drink Menu (Sunset Wood #823A16) -->
           <a
             href="https://drive.google.com/file/d/1J2fZcaUJzjiRYFPCSXxtaC5wIuAn-SUo/view?usp=drivesdk"
             id="link-newyear-drink"
-            class="menu-card menu-featured menu-newyear"
+            class="menu-card menu-newyear"
           >
-            <span class="badge-wrap badge-festive">
-              <svg class="badge-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 1l1.7 4.3L14 7l-4.3 1.7L8 13l-1.7-4.3L2 7l4.3-1.7L8 1z"/>
+            <span class="badge-festive">
+              <svg class="badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1l2.4 7.2L22 12l-7.6 3.8L12 23l-2.4-7.2L2 12l7.6-3.8L12 1z"/>
               </svg>
               Festive Special
             </span>
             <span class="title-featured">New Year Drink Menu</span>
             <span class="subtitle-featured">เมนูเครื่องดื่มพิเศษช่วงปีใหม่</span>
-            <span class="featured-cta featured-cta-btn">
+            <span class="featured-cta-btn">
               เปิดดูเมนู
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"/>
                 <path d="m13 6 6 6-6 6"/>
               </svg>
             </span>
           </a>
-
-          <!-- Featured: A La Carte (Hidden)
-          <a
-            href="https://z888znokbindai.github.io/est_menu/alc"
-            id="link-ingdao"
-            class="menu-card menu-featured"
-          >
-            <span class="badge-wrap">
-              <svg class="badge-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 1.2l1.85 3.95 4.35.55-3.2 3.05.8 4.35L8 10.95 4.2 13.1l.8-4.35-3.2-3.05 4.35-.55L8 1.2z"/>
-              </svg>
-              Recommended
-            </span>
-            <span class="title-featured">Ing Dao</span>
-            <span class="subtitle-featured">A La Carte Menu</span>
-            <span class="featured-cta">
-              เปิดดูเมนูแนะนำ
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"/>
-                <path d="m13 6 6 6-6 6"/>
-              </svg>
-            </span>
-          </a>
-          -->
 
           <!-- Secondary Menus -->
           <div class="menu-grid">
@@ -743,13 +643,13 @@
 
           </div>
 
-          <!-- Poolside Menu Group -->
+          <!-- Poolside Menu Group (Morning Sky #9ABDD4 Accent) -->
           <div class="menu-group">
             <div class="menu-group-label">Poolside</div>
             <a
               href="https://z888znokbindai.github.io/est_menu/poolside"
               id="link-poolside"
-              class="menu-card menu-item"
+              class="menu-card menu-item menu-poolside"
             >
               <span class="icon-medallion" aria-hidden="true">
                 <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
@@ -773,13 +673,13 @@
         </div>
       </section>
 
-      <!-- Bottom Separator -->
+      <!-- Bottom Rule -->
       <div class="separator separator-bottom" aria-hidden="true">
         <div class="separator-line"></div>
-        <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" style="color: var(--gold); opacity: 0.75;">
-          <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5Z"/>
+        <svg class="separator-star" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1l2.4 7.2L22 12l-7.6 3.8L12 23l-2.4-7.2L2 12l7.6-3.8L12 1z"/>
         </svg>
-        <div class="separator-line right"></div>
+        <div class="separator-line"></div>
       </div>
 
       <!-- Footer -->
@@ -807,7 +707,6 @@
       var links = {
         'link-newyear-drink': 'https://drive.google.com/file/d/1J2fZcaUJzjiRYFPCSXxtaC5wIuAn-SUo/view?usp=drivesdk',
         'link-food': 'https://z888znokbindai.github.io/est_menu/food',
-        // 'link-ingdao': 'https://z888znokbindai.github.io/est_menu/alc',
         'link-drink': 'https://z888znokbindai.github.io/est_menu/drink',
         'link-combo': 'https://z888znokbindai.github.io/est_menu/combo',
         'link-poolside': 'https://z888znokbindai.github.io/est_menu/poolside'
